@@ -9,6 +9,7 @@ spec:
   tls:
     - hosts:
         - __DOMAIN__
+        - 34-227-125-70.sslip.io
       secretName: webapp-tls
   rules:
     - host: __DOMAIN__
@@ -21,4 +22,13 @@ spec:
                 name: webapp-svc
                 port:
                   number: 80
-
+    - host: 34-227-125-70.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: webapp-svc
+                port:
+                  number: 80
