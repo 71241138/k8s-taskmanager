@@ -8,21 +8,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - __DOMAIN__
-        - 34-227-125-70.sslip.io
+        - valentino.fti.ukdw.ac.id
       secretName: webapp-tls
   rules:
-    - host: __DOMAIN__
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: webapp-svc
-                port:
-                  number: 80
-    - host: 34-227-125-70.sslip.io
+    - host: valentino.fti.ukdw.ac.id
       http:
         paths:
           - path: /
